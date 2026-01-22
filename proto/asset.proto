@@ -1,0 +1,73 @@
+syntax = "proto3";
+package asset;
+
+// Asset service definition
+service Asset {
+  // Creates an asset
+  rpc Create (CreateAssetRequest) returns (CreateAssetResponse);
+  // Gets an asset by ID
+  rpc Get (GetAssetRequest) returns (GetAssetResponse);
+  // Lists assets with pagination
+  rpc List (ListAssetsRequest) returns (ListAssetsResponse);
+  // Updates an asset
+  rpc Update (UpdateAssetRequest) returns (UpdateAssetResponse);
+  // Deletes an asset
+  rpc Delete (DeleteAssetRequest) returns (DeleteAssetResponse);
+}
+
+message CreateAssetRequest {
+  string name        = 1;
+  string description = 2;
+  double latitude    = 3;
+  double longitude   = 4;
+}
+
+message CreateAssetResponse {
+  uint32 id = 1;
+}
+
+message GetAssetRequest {
+  uint32 id = 1;
+}
+
+message GetAssetResponse {
+  optional AssetDto asset = 1;
+}
+
+message ListAssetsRequest {
+  uint32 skip = 1;
+  uint32 take = 2;
+}
+
+message ListAssetsResponse {
+  repeated AssetDto assets = 1;
+  uint32 total = 2;
+}
+
+message UpdateAssetRequest {
+  uint32 id = 1;
+  optional string name = 2;
+  optional string description = 3;
+  optional double latitude = 4;
+  optional double longitude = 5;
+}
+
+message UpdateAssetResponse {
+  AssetDto asset = 1;
+}
+
+message DeleteAssetRequest {
+  uint32 id = 1;
+}
+
+message DeleteAssetResponse {
+  bool success = 1;
+}
+
+message AssetDto {
+  uint32 id = 1;
+  string name = 2;
+  string description = 3;
+  double latitude = 4;
+  double longitude = 5;
+}
